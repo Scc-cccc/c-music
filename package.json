@@ -1,5 +1,5 @@
 {
-  "name": "lx-music-mobile",
+  "name": "c-music",
   "version": "1.9.4",
   "versionCode": 81,
   "private": true,
@@ -103,5 +103,6 @@
     "react-native-navigation": {
       "lodash": "^4.18"
     }
-  }
+  },
+  "description": "C Music - 基于 LX Music (Apache-2.0) 二次开发的简约液态玻璃音乐播放器"
 }
