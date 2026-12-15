@@ -24,7 +24,7 @@ const headerComponents: Partial<Record<CommonState['navActiveId'], React.ReactNo
 //   const id = useNavActiveId()
 //   const t = useI18n()
 
-//   return <Text style={styles.leftTitle} size={18}>{t(id)}</Text>
+//   return <Text style={styles.leftTitle} size={18}>{id === 'nav_search' ? 'C Music' : t(id)}</Text>
 // }
 const LeftHeader = () => {
   const theme = useTheme()
@@ -47,7 +47,7 @@ const LeftHeader = () => {
           <Icon color={theme['c-font']} name="menu" size={18} />
         </TouchableOpacity>
         <TouchableOpacity style={styles.titleBtn} onPress={openMenu}>
-          <Text style={styles.leftTitle} size={18}>{t(id)}</Text>
+          <Text style={styles.leftTitle} size={18}>{id === 'nav_search' ? 'C Music' : t(id)}</Text>
         </TouchableOpacity>
       </View>
       {headerComponents[id] ?? null}
@@ -64,7 +64,7 @@ const LeftHeader = () => {
 //   const id = useNavActiveId()
 //   const t = useI18n()
 
-//   return <Text style={styles.rightTitle} size={18}>{t(id)}</Text>
+//   return <Text style={styles.rightTitle} size={18}>{id === 'nav_search' ? 'C Music' : t(id)}</Text>
 // }
 const RightHeader = () => {
   const theme = useTheme()
@@ -83,7 +83,7 @@ const RightHeader = () => {
     }}>
       <View style={styles.left}>
         <TouchableOpacity style={styles.titleBtn} onPress={openMenu}>
-          <Text style={styles.rightTitle} size={18}>{t(id)}</Text>
+          <Text style={styles.rightTitle} size={18}>{id === 'nav_search' ? 'C Music' : t(id)}</Text>
         </TouchableOpacity>
       </View>
       {headerComponents[id] ?? null}
@@ -116,7 +116,13 @@ const Header = () => {
 
 const styles = createStyle({
   container: {
-    // width: '100%',
+    // C Music 液态玻璃：悬浮半透明胶囊顶栏
+    marginHorizontal: 12,
+    marginTop: 6,
+    borderRadius: 28,
+    backgroundColor: 'rgba(255, 255, 255, 0.55)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.85)',
     paddingRight: 5,
     flexDirection: 'row',
     justifyContent: 'center',
