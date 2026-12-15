@@ -6,6 +6,24 @@ const { createThemeColors } = require('./utils')
 
 const defaultThemes = [
   {
+    // C Music 简约液态玻璃：浅色留白 + 半透明毛玻璃 + 克制蓝灰
+    id: 'liquid_glass',
+    name: '液态玻璃',
+    isDark: false,
+    config: {
+      primary: 'rgb(72, 112, 160)',
+      font: 'rgb(28, 32, 38)',
+      'c-app-background': 'rgba(238, 243, 248, 1)',
+      'c-main-background': 'rgba(255, 255, 255, 0.55)',
+      'bg-image': '',
+      'bg-image-position': 'center',
+      'bg-image-size': 'cover',
+      'c-badge-primary': 'var(c-primary)',
+      'c-badge-secondary': '#8fb4d9',
+      'c-badge-tertiary': '#c9d9ea',
+    },
+  },
+  {
     id: 'green',
     name: '绿意盎然',
     isDark: false,
