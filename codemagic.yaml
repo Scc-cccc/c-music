@@ -1,0 +1,36 @@
+# C Music iOS unsigned IPA（LCSign 自签安装）
+# 基于 LX Music (lyswhut/lx-music-mobile, Apache-2.0) 二次开发
+workflows:
+  ios-unsigned:
+    name: C Music iOS unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 20
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Install JS dependencies
+        script: npm ci --legacy-peer-deps || npm install --legacy-peer-deps
+      - name: Pod install
+        script: |
+          cd ios
+          pod install --repo-update || pod install
+      - name: Build unsigned archive
+        script: |
+          xcodebuild \
+            -workspace ios/LxMusicMobile.xcworkspace \
+            -scheme LxMusicMobile \
+            -configuration Release \
+            -sdk iphoneos \
+            -archivePath build/CMusic.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            archive
+      - name: Package IPA
+        script: |
+          mkdir -p build/Payload
+          cp -R build/CMusic.xcarchive/Products/Applications/*.app build/Payload/
+          cd build && zip -qry CMusic.ipa Payload
+          ls -lh CMusic.ipa
+    artifacts:
+      - build/CMusic.ipa
