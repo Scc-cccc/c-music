@@ -26,6 +26,7 @@ if linkage != nil
 end
 
 target 'LxMusicMobile' do
+  pod 'react-native-file-system', :path => '../node_modules/react-native-file-system'
   config = use_native_modules!
 
   use_react_native!(
